@@ -37,3 +37,17 @@ The dataset is small, with relatively few examples of luxury makes. Four of the 
 ## Run the notebook
 
 Install dependencies with `pip install -r requirements.txt`, then open `clean_manipulattion_data.ipynb` and run all cells.
+
+## Train and test the model
+
+Install dependencies with `pip install -r requirements.txt`, then run:
+
+```bash
+python app.py
+```
+
+The script reads `data/Automobile.csv`, cleans and prepares the data, tunes an
+XGBoost model using 5-fold cross-validation on the training split, and reports
+training and held-out test metrics. After evaluation, it refits the selected
+model on all cleaned data and saves it to
+`models/automobile_price_model.joblib`.
